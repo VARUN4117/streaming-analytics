@@ -1,0 +1,68 @@
+{
+  "mode": "LOCAL SIMULATION (in-memory queue + dict bucket, not AWS)",
+  "events": 500,
+  "recovery_seconds": 10.41,
+  "rows": [
+    {
+      "test": "Consumer paused: nothing processed",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "test": "Backlog builds during pause",
+      "expected": 500,
+      "actual": 500,
+      "pass": true
+    },
+    {
+      "test": "Queue depth reported by SQS",
+      "expected": 500,
+      "actual": 500,
+      "pass": true
+    },
+    {
+      "test": "Backlog recovered after resume",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "test": "Total processed equals sent",
+      "expected": 500,
+      "actual": 500,
+      "pass": true
+    },
+    {
+      "test": "Per-video counts match what was sent",
+      "expected": {
+        "V101": 102,
+        "V102": 106,
+        "V103": 105,
+        "V104": 101,
+        "V105": 86
+      },
+      "actual": {
+        "V101": 102,
+        "V102": 106,
+        "V103": 105,
+        "V104": 101,
+        "V105": 86
+      },
+      "pass": true
+    },
+    {
+      "test": "Events archived",
+      "expected": 500,
+      "actual": 500,
+      "pass": true
+    },
+    {
+      "test": "Duplicate events ignored",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "all_passed": true
+}
